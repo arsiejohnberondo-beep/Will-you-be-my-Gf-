@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Girlfriend?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="question-box" id="questionBox">
+            <h1>Will you be my girlfriend? 💕</h1>
+            <div class="buttons">
+                <button class="btn yes" onclick="sayYes()">Yes</button>
+                <button class="btn no" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+        <div class="continue-box" id="continueBox" style="display: none;">
+            <h1>Yay! I love you! 💖</h1>
+            <p class="message">You're my girlfriend now! 🥰</p>
+            <button class="btn continue" onclick="reset()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        function sayYes() {
+            document.getElementById('questionBox').style.display = 'none';
+            document.getElementById('continueBox').style.display = 'block';
+        }
+
+        function reset() {
+            document.getElementById('continueBox').style.display = 'none';
+            document.getElementById('questionBox').style.display = 'block';
+            document.querySelector('.no').style.transform = 'translate(0, 0)';
+        }
+
+        function moveButton() {
+            const btn = document.querySelector('.no');
+            const x = Math.random() * 400 - 200;
+            const y = Math.random() * 400 - 200;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+    </script>
+</body>
+</html>
